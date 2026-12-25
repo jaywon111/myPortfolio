@@ -10,7 +10,7 @@ const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
 export const metadata: Metadata = {
   title: "Jay | Fullstack Developer",
   description: "Portfolio of Jay, a Fullstack Developer building clean, performant digital products across the stack.",
-  metadataBase: new URL("https://my-portfolio-six-amber.vercel.app"),
+  metadataBase: new URL("https://jayisagod.vercel.app"),
   openGraph: {
     title: "Jay | Fullstack Developer",
     description: "Portfolio of Jay, a Fullstack Developer building clean, performant digital products.",
