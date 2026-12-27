@@ -22,7 +22,7 @@ export default function Capabilities() {
   return (
     <section
       id="capabilities"
-      className="py-24 md:py-28 bg-night text-paper overflow-hidden relative"
+      className="py-24 md:py-28 bg-night/[0.94] text-paper overflow-hidden relative"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-12 mb-14">
         <p className="font-mono text-xs tracking-[0.24em] uppercase text-paper/55 flex items-center gap-4 mb-5">

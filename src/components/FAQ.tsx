@@ -32,7 +32,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-24 md:py-32 px-6 md:px-12 bg-paper-deep text-ink border-y border-ink/15"
+      className="py-24 md:py-32 px-6 md:px-12 bg-paper-deep/70 text-ink border-y border-ink/15"
     >
       <div className="max-w-6xl mx-auto">
         <motion.div

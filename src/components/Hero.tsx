@@ -19,27 +19,15 @@ export default function Hero() {
   });
 
   return (
-    <section className="relative bg-paper text-ink pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
-      {/* Original hero background video, kept and blended under a cream wash */}
-      <div className="absolute inset-0 z-0" aria-hidden="true">
-        <video
-          src="/hero-video.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-paper via-paper/85 to-paper/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-paper via-transparent to-paper/70" />
-      </div>
+    <section className="relative text-ink pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden">
+      {/* Background video lives in page.tsx, running through to FAQ */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 grid gap-14 lg:grid-cols-[1.45fr,0.75fr] lg:gap-16 items-center">
         <div>
           <p className="font-mono text-xs tracking-[0.24em] uppercase text-ink-faint flex items-center gap-4">
             Portfolio {year ?? ""}
             <span className="inline-block h-px w-11 bg-burnt" aria-hidden="true" />
           </p>
-          <h1 className="font-syne font-extrabold tracking-tight leading-[0.98] text-[clamp(2.9rem,11vw,6.2rem)] mt-6 mb-7">
+          <h1 className="font-syne font-extrabold tracking-tight leading-[0.98] text-[clamp(2.35rem,8.6vw,6.2rem)] mt-6 mb-7">
             <span className="block overflow-hidden pb-1">
               <motion.span className="block" {...rise(0)}>
                 Welcome to

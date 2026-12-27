@@ -5,7 +5,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-24 md:py-32 px-6 md:px-12 bg-paper text-ink border-t border-ink/15 relative"
+      className="py-24 md:py-32 px-6 md:px-12 bg-paper/55 text-ink border-t border-ink/15 relative"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr,1.4fr] gap-12 lg:gap-20">
         <motion.div

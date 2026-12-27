@@ -40,7 +40,7 @@ export default function Contact() {
     "block font-mono text-[11px] uppercase tracking-[0.2em] text-[#241002]/60 mb-2";
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 md:px-12 bg-burnt text-[#241002]">
+    <section id="contact" className="relative z-10 py-24 md:py-32 px-6 md:px-12 bg-burnt text-[#241002]">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

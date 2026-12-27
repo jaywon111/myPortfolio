@@ -7,7 +7,7 @@ import TiltCard from "./TiltCard";
 
 export default function WorkGrid() {
   return (
-    <section id="work" className="py-24 md:py-32 px-6 md:px-12 bg-paper text-ink">
+    <section id="work" className="py-24 md:py-32 px-6 md:px-12 bg-paper/55 text-ink">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
