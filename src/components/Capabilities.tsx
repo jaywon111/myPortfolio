@@ -33,7 +33,7 @@ export default function Capabilities() {
         <motion.div
           className="flex gap-16 whitespace-nowrap"
           animate={reduceMotion ? { x: "0%" } : { x: ["0%", "-50%"] }}
-          transition={{ duration: 20, ease: "linear", repeat: Infinity }}
+          transition={{ duration: 8, ease: "linear", repeat: Infinity }}
         >
           {[...tech, ...tech].map((item, i) => (
             <span
