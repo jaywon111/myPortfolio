@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 grid gap-14 lg:grid-cols-[1.45fr,0.75fr] lg:gap-16 items-center">
         <div>
           <p className="font-mono text-xs tracking-[0.24em] uppercase text-ink-faint flex items-center gap-4">
-            Portfolio {year ?? ""}
+            Portfolio <span className="inline-block min-w-[4ch]">{year ?? ""}</span>
             <span className="inline-block h-px w-11 bg-burnt" aria-hidden="true" />
           </p>
           <h1 className="font-syne font-extrabold tracking-tight leading-[0.98] text-[clamp(2.35rem,8.6vw,6.2rem)] mt-6 mb-7">

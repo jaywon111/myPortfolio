@@ -6,8 +6,16 @@ export default function StickyCTA() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 600);
-    window.addEventListener("scroll", onScroll);
+    let last = false;
+    const onScroll = () => {
+      const next = window.scrollY > 600;
+      if (next !== last) {
+        last = next;
+        setVisible(next);
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 

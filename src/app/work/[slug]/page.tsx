@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { projects } from "@/lib/projects";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
+import BackToWork from "@/components/BackToWork";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -14,12 +14,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   return (
     <main className="min-h-screen bg-paper text-ink px-6 md:px-12 py-28 md:py-32">
       <div className="max-w-4xl mx-auto">
-        <Link
-          href="/#work"
-          className="inline-flex items-center gap-2 min-h-[44px] text-sm text-ink-soft hover:text-burnt-deep transition-colors mb-14"
-        >
-          <ArrowLeft size={16} /> Back to work
-        </Link>
+        <BackToWork />
 
         <p className="font-mono text-xs tracking-[0.2em] uppercase text-ink-faint mb-5 flex items-center gap-4">
           <span style={{ color: project.accentInk }}>{project.year}</span>
@@ -49,14 +44,24 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           ))}
         </div>
 
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 min-h-[52px] px-7 py-3.5 bg-ink text-paper rounded-full hover:bg-burnt-deep transition-colors mb-24 text-xs tracking-[0.2em] uppercase font-medium"
-        >
-          Visit live site <ArrowUpRight size={16} />
-        </a>
+        <div className="flex flex-wrap gap-4 mb-24">
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 min-h-[52px] px-7 py-3.5 bg-ink text-paper rounded-full hover:bg-burnt-deep transition-colors text-xs tracking-[0.2em] uppercase font-medium"
+          >
+            Visit live site <ArrowUpRight size={16} />
+          </a>
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 min-h-[52px] px-7 py-3.5 border border-ink/30 rounded-full hover:bg-ink hover:text-paper transition-colors text-xs tracking-[0.2em] uppercase font-medium"
+          >
+            <Github size={16} /> GitHub repo
+          </a>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16 border-t border-ink/15 pt-16">
           <div>

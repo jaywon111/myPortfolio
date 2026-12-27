@@ -8,11 +8,21 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let lastY = 0;
+    let lastY = window.scrollY;
+    let lastScrolled = lastY > 40;
+    let lastHidden = false;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > lastY && y > 200);
+      const nextScrolled = y > 40;
+      const nextHidden = y > lastY && y > 200;
+      if (nextScrolled !== lastScrolled) {
+        lastScrolled = nextScrolled;
+        setScrolled(nextScrolled);
+      }
+      if (nextHidden !== lastHidden) {
+        lastHidden = nextHidden;
+        setHidden(nextHidden);
+      }
       lastY = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });

@@ -3,7 +3,7 @@ import { projects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://jayisagod.vercel.app";
-  const routes = ["", "/thank-you"].map((r) => ({
+  const routes = ["", "/work", "/thank-you"].map((r) => ({
     url: `${base}${r}`,
     lastModified: new Date(),
   }));

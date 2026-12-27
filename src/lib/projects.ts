@@ -10,6 +10,7 @@ export const projects = [
       "A quiet-luxury hotel site for a fictional twelve-suite house above the Pacific in Malibu, built around one idea: the horizon is the architecture.",
     tags: ["Next.js", "TypeScript", "Editorial Design", "Live Weather"],
     link: "https://azure-horizon-two.vercel.app",
+    github: "https://github.com/jaywon111/Azure-Horizon",
     problem:
       "Most hotel sites shout. Stock luxury, fake press quotes, stale availability, and a pile of gimmicks between the guest and the room. This one had to feel like the house it sells: calm, exact, and easy to use on a phone.",
     solution:
@@ -28,6 +29,7 @@ export const projects = [
       "Escrow on Stellar where every invoice gets a fresh payment address, so sellers stop leaking their client list and revenue to anyone watching one reused address.",
     tags: ["Stellar", "Soroban", "Rust", "TypeScript", "CAP-0084"],
     link: "https://dead-drop-delta.vercel.app",
+    github: "https://github.com/jaywon111/dead-drop",
     problem:
       "Freelancers, OTC traders, and cross-border sellers who take crypto payments usually give every client the same address. That one address becomes a public record of their clients, volume, and income. Deploying a new escrow contract per deal fixes the leak but burns fees and storage every time.",
     solution:
@@ -46,6 +48,7 @@ export const projects = [
       "Medical receipt integrity with zero patient data: a receipt is hashed in the browser and the fingerprint is anchored on QoreChain with post-quantum hybrid signing.",
     tags: ["React", "TypeScript", "QoreChain", "SHA-256", "Post-Quantum"],
     link: "https://chit-pink.vercel.app",
+    github: "https://github.com/jaywon111/Chit",
     problem:
       "Duplicate medical imaging wastes money and time, but proving a diagnostic receipt is genuine usually means storing or sharing patient details. Clinics need a way to prove a receipt has not been altered without putting names, diagnoses, or images anywhere near a blockchain.",
     solution:
@@ -64,6 +67,7 @@ export const projects = [
       "Rental and property-sale escrow for Nigeria on NEAR, with a renter-to-renter handover marketplace for the furniture people sell when they move out.",
     tags: ["NEAR", "Rust", "React", "TypeScript", "Escrow"],
     link: "https://hearthold-one.vercel.app",
+    github: "https://github.com/jaywon111/hearthold",
     problem:
       "Securing housing in Nigeria runs on trust that often is not there. Renters fear fake landlords and houses that do not match the photos. Landlords fear tenants who squat or refuse to pay. Even selling a fridge to the incoming tenant is an unsecured cash handover waiting to become a scam.",
     solution:
@@ -82,6 +86,7 @@ export const projects = [
       "A crypto inheritance vault with a dead-man switch: check in while you are alive, and if you stop, your beneficiaries claim with a passphrase instead of your seed phrase.",
     tags: ["Solidity", "EVM", "Hardhat", "Shamir Secret Sharing"],
     link: "https://lastkey-dapp.vercel.app",
+    github: "https://github.com/jaywon111/portaldot-hackathon-2026-lastkey-jaywon",
     problem:
       "Crypto is lost forever when owners die without sharing their seed phrase, but sharing that phrase while alive hands anyone holding it the power to drain the wallet instantly. A normal will does nothing for self-custodial wallets.",
     solution:
@@ -100,6 +105,7 @@ export const projects = [
       "A metered bandwidth and compute gateway paid over HTTP 402, built for both people buying a session and AI agents paying per request.",
     tags: ["HTTP 402", "Solidity", "React", "Express", "Agent Payments"],
     link: "https://pulse402-ten.vercel.app",
+    github: "https://github.com/jaywon111/Pulse402",
     problem:
       "Metered access still runs on accounts, cards, and subscriptions, which fits neither a person who wants one capped session nor an AI agent that needs to pay for a single burst of compute and move on. The web already has a status code for this, 402 Payment Required. Almost nobody uses it.",
     solution:

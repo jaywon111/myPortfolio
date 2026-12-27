@@ -1,90 +1,144 @@
 "use client";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
-import TiltCard from "./TiltCard";
+import ProjectCard from "./ProjectCard";
+import { readReturnState } from "@/lib/returnState";
 
 export default function WorkGrid() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const rafRef = useRef<number | null>(null);
+
+  const scrollToIndex = useCallback((i: number, behavior: ScrollBehavior = "smooth") => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(projects.length - 1, i));
+    const card = el.children[clamped] as HTMLElement | undefined;
+    if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior });
+    setIndex(clamped);
+  }, []);
+
+  // Restore carousel position when returning via Back to work.
+  useEffect(() => {
+    const state = readReturnState();
+    if (state?.path === "/" && state.carouselIndex > 0) {
+      const t = window.setTimeout(
+        () => scrollToIndex(state.carouselIndex, "instant" as ScrollBehavior),
+        60
+      );
+      return () => window.clearTimeout(t);
+    }
+  }, [scrollToIndex]);
+
+  const onScroll = () => {
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const el = scrollerRef.current;
+      if (!el) return;
+      const center = el.scrollLeft + el.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      Array.from(el.children).forEach((child, i) => {
+        const c = child as HTMLElement;
+        const dist = Math.abs(c.offsetLeft - el.offsetLeft + c.clientWidth / 2 - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      setIndex((prev) => (prev === best ? prev : best));
+    });
+  };
+
   return (
-    <section id="work" className="py-24 md:py-32 px-6 md:px-12 bg-paper/55 text-ink">
-      <div className="max-w-6xl mx-auto">
+    <section id="work" className="py-24 md:py-32 bg-paper/55 text-ink overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-14"
+          className="mb-10 flex flex-wrap items-end justify-between gap-6"
         >
-          <p className="font-mono text-xs tracking-[0.24em] uppercase text-ink-faint flex items-center gap-4 mb-5">
-            Selected Work
-            <span className="inline-block h-px w-11 bg-burnt" aria-hidden="true" />
-          </p>
-          <h2 className="font-syne text-4xl md:text-6xl font-bold tracking-tight">
-            Things I&apos;ve{" "}
-            <span className="font-serif italic font-normal">built.</span>
-          </h2>
+          <div>
+            <p className="font-mono text-xs tracking-[0.24em] uppercase text-ink-faint flex items-center gap-4 mb-5">
+              Selected Work
+              <span className="inline-block h-px w-11 bg-burnt" aria-hidden="true" />
+            </p>
+            <h2 className="font-syne text-4xl md:text-6xl font-bold tracking-tight">
+              Things I&apos;ve{" "}
+              <span className="font-serif italic font-normal">built.</span>
+            </h2>
+          </div>
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-full border border-ink/30 text-xs tracking-[0.18em] uppercase font-medium hover:bg-ink hover:text-paper transition-colors"
+          >
+            See all work <ArrowUpRight size={15} />
+          </Link>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          ref={scrollerRef}
+          onScroll={onScroll}
+          aria-label="Projects carousel"
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6 md:-mx-12 md:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ overscrollBehaviorX: "contain", WebkitOverflowScrolling: "touch" }}
+        >
           {projects.map((project, i) => (
-            <motion.div
+            <div
               key={project.slug}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="h-full"
+              className="snap-start flex-none w-[86%] sm:w-[68%] lg:w-[47%] h-auto"
             >
-              <TiltCard className="h-full">
-                <Link
-                  href={`/work/${project.slug}`}
-                  className="group relative flex flex-col h-full overflow-hidden p-8 md:p-10 bg-card border border-ink/15 rounded-3xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_rgba(26,24,19,0.14)] hover:border-ink/30"
-                  style={{ ["--accent" as string]: project.accent }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 left-0 right-0 h-[5px]"
-                    style={{ backgroundColor: project.accent }}
-                  />
-                  <div className="flex items-start justify-between gap-4 mb-8">
-                    <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-faint leading-loose">
-                      <span style={{ color: project.accentInk }}>
-                        {project.year}
-                      </span>
-                      <br />
-                      {project.role}
-                    </p>
-                    <span
-                      className="flex-none w-11 h-11 rounded-full border border-ink/15 flex items-center justify-center transition-all duration-300 group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-[#fff7ec] group-hover:rotate-45"
-                    >
-                      <ArrowUpRight size={16} />
-                    </span>
-                  </div>
-                  <h3 className="font-syne text-3xl font-bold mb-3 tracking-tight group-hover:translate-x-1 transition-transform">
-                    {project.title}
-                  </h3>
-                  <p className="text-ink-soft leading-relaxed mb-8">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[10px] uppercase tracking-[0.14em] px-3 py-1.5 border rounded-full"
-                        style={{
-                          borderColor: project.accent,
-                          color: project.accentInk,
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </Link>
-              </TiltCard>
-            </motion.div>
+              <ProjectCard project={project} index={i} sourcePath="/" carouselIndex={i} />
+            </div>
           ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-2" role="tablist" aria-label="Choose project">
+            {projects.map((project, i) => (
+              <button
+                key={project.slug}
+                type="button"
+                role="tab"
+                aria-selected={index === i}
+                aria-label={`Show ${project.title}`}
+                onClick={() => scrollToIndex(i)}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    index === i ? "w-8 bg-burnt" : "w-2 bg-ink/25"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              aria-label="Previous project"
+              disabled={index === 0}
+              onClick={() => scrollToIndex(index - 1)}
+              className="w-12 h-12 rounded-full border border-ink/25 flex items-center justify-center hover:bg-ink hover:text-paper transition-colors disabled:opacity-30 disabled:pointer-events-none"
+            >
+              <ArrowLeft size={17} />
+            </button>
+            <button
+              type="button"
+              aria-label="Next project"
+              disabled={index === projects.length - 1}
+              onClick={() => scrollToIndex(index + 1)}
+              className="w-12 h-12 rounded-full border border-ink/25 flex items-center justify-center hover:bg-ink hover:text-paper transition-colors disabled:opacity-30 disabled:pointer-events-none"
+            >
+              <ArrowRight size={17} />
+            </button>
+          </div>
         </div>
       </div>
     </section>

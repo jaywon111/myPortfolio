@@ -15,14 +15,18 @@
   --dark: #14120e;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Native smooth anchors on touch; desktop uses Lenis, and having both
+   active caused double-eased jumps. */
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   background-color: var(--paper);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Subtle paper grain */
@@ -68,4 +72,8 @@ body::before {
   html {
     scroll-behavior: auto;
   }
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
