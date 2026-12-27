@@ -19,7 +19,7 @@ export default function StickyCTA() {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-6 right-6 z-40 md:hidden px-6 py-3 bg-white text-black text-sm font-medium rounded-full shadow-xl"
+          className="fixed bottom-6 right-6 z-40 md:hidden px-6 py-3 bg-ink text-paper text-sm font-medium rounded-full shadow-xl"
         >
           Let's Talk
         </motion.a>

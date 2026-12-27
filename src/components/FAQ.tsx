@@ -30,35 +30,46 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-32 px-8 md:px-24 bg-[#0a0a0a] text-white">
-      <div className="max-w-3xl mx-auto">
+    <section
+      id="faq"
+      className="py-24 md:py-32 px-6 md:px-12 bg-paper-deep text-ink border-y border-ink/15"
+    >
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-12"
         >
-          <p className="text-xs tracking-[0.3em] uppercase text-gray-500 mb-4">How I Work</p>
-          <h2 className="font-syne text-4xl md:text-5xl font-bold">
+          <p className="font-mono text-xs tracking-[0.24em] uppercase text-ink-faint flex items-center gap-4 mb-5">
+            How I Work
+            <span className="inline-block h-px w-11 bg-burnt" aria-hidden="true" />
+          </p>
+          <h2 className="font-syne text-4xl md:text-6xl font-bold tracking-tight">
             A few things worth knowing.
           </h2>
         </motion.div>
 
-        <div className="divide-y divide-white/10 border-y border-white/10">
+        <div className="divide-y divide-ink/15 border-y border-ink/15 max-w-4xl">
           {faqs.map((faq, i) => (
             <div key={i}>
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center justify-between py-6 text-left group"
+                aria-expanded={open === i}
+                className="w-full flex items-center justify-between gap-5 py-6 px-1 min-h-[56px] text-left group"
               >
-                <span className="text-lg md:text-xl pr-8 group-hover:text-white transition-colors">
+                <span className="text-lg md:text-xl font-medium group-hover:text-burnt-deep transition-colors">
                   {faq.q}
                 </span>
                 <motion.span
                   animate={{ rotate: open === i ? 45 : 0 }}
                   transition={{ duration: 0.3 }}
-                  className="flex-shrink-0 w-8 h-8 rounded-full border border-white/20 flex items-center justify-center"
+                  className={`flex-shrink-0 w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                    open === i
+                      ? "bg-ink text-paper border-ink"
+                      : "border-ink/30"
+                  }`}
                 >
                   <Plus size={16} />
                 </motion.span>
@@ -72,7 +83,9 @@ export default function FAQ() {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <p className="pb-6 text-gray-400 leading-relaxed pr-12">{faq.a}</p>
+                    <p className="pb-7 px-1 text-ink-soft leading-relaxed pr-10 md:pr-16 max-w-2xl">
+                      {faq.a}
+                    </p>
                   </motion.div>
                 )}
               </AnimatePresence>

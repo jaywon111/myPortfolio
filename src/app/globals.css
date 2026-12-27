@@ -2,29 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --paper: #ece7dc;
+  --paper-deep: #e0d8c6;
+  --card: #f5f1e7;
+  --ink: #1a1813;
+  --ink-soft: #4c473c;
+  --ink-faint: #7c7565;
+  --line: rgba(26, 24, 19, 0.16);
+  --orange: #e04700;
+  --orange-deep: #b93a00;
+  --dark: #14120e;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0a0a0a;
-  color: white;
+  background-color: var(--paper);
+  color: var(--ink);
   overflow-x: hidden;
 }
 
-/* Film grain overlay */
+/* Subtle paper grain */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 50;
-  opacity: 0.05;
+  opacity: 0.045;
   background-size: 200px 200px;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Hide native cursor on desktop only */
+/* Hide native cursor on desktop only (custom cursor takes over) */
 @media (pointer: fine) {
   * {
     cursor: none !important;
@@ -32,8 +45,8 @@ body::before {
 }
 
 ::selection {
-  background: white;
-  color: black;
+  background: var(--orange);
+  color: #fff7ec;
 }
 
 /* Scrollbar */
@@ -41,12 +54,18 @@ body::before {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: #b9b09a;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--orange-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

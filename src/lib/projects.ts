@@ -1,6 +1,8 @@
 export const projects = [
   {
     slug: "azure-horizon",
+    accent: "#3e7cb1",
+    accentInk: "#2c5f8a",
     title: "Azure Horizon",
     year: "2026",
     role: "Design & Development",
@@ -17,6 +19,8 @@ export const projects = [
   },
   {
     slug: "dead-drop",
+    accent: "#2e8b74",
+    accentInk: "#1f6b57",
     title: "Dead-Drop",
     year: "2026",
     role: "Fullstack & Smart Contract",
@@ -33,6 +37,8 @@ export const projects = [
   },
   {
     slug: "chit",
+    accent: "#8b7fb8",
+    accentInk: "#5f5296",
     title: "Chit",
     year: "2026",
     role: "Fullstack Developer",
@@ -49,6 +55,8 @@ export const projects = [
   },
   {
     slug: "hearthold",
+    accent: "#c96f4a",
+    accentInk: "#9c4f2c",
     title: "Hearthold",
     year: "2026",
     role: "Fullstack & Smart Contract",
@@ -65,6 +73,8 @@ export const projects = [
   },
   {
     slug: "lastkey",
+    accent: "#c9a45c",
+    accentInk: "#85651f",
     title: "LastKey",
     year: "2026",
     role: "Fullstack & Smart Contract",
@@ -81,6 +91,8 @@ export const projects = [
   },
   {
     slug: "pulse402",
+    accent: "#5da85d",
+    accentInk: "#357035",
     title: "Pulse402",
     year: "2026",
     role: "Fullstack Developer",

@@ -6,7 +6,7 @@ import { Mail, Phone, Github, MessageCircle, Twitter, Send } from "lucide-react"
 const socials = [
   { icon: <Github size={18} />, href: "https://github.com/jaywon111", label: "GitHub" },
   { icon: <MessageCircle size={18} />, href: "https://wa.me/message/GV3KVX743I2FC1", label: "WhatsApp" },
-  { icon: <Twitter size={18} />, href: "https://x.com/catrotangold", label: "X" },
+  { icon: <Twitter size={18} />, href: "https://x.com/jay1isagod", label: "X" },
 ];
 
 export default function Contact() {
@@ -34,35 +34,56 @@ export default function Contact() {
     }
   };
 
+  const inputClass =
+    "w-full bg-transparent border-b border-[#241002]/40 py-3 text-[#241002] placeholder:text-[#241002]/45 focus:outline-none focus:border-[#241002] transition-colors";
+  const labelClass =
+    "block font-mono text-[11px] uppercase tracking-[0.2em] text-[#241002]/60 mb-2";
+
   return (
-    <section id="contact" className="py-32 px-8 md:px-24 bg-[#0a0a0a] text-white">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+    <section id="contact" className="py-24 md:py-32 px-6 md:px-12 bg-burnt text-[#241002]">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p className="text-xs tracking-[0.3em] uppercase text-gray-500 mb-4">Contact</p>
-          <h2 className="font-syne text-4xl md:text-5xl font-bold mb-6">
-            Let's build something.
+          <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#241002]/60 flex items-center gap-4 mb-5">
+            Contact
+            <span className="inline-block h-px w-11 bg-[#241002]" aria-hidden="true" />
+          </p>
+          <h2 className="font-syne text-5xl md:text-7xl font-bold tracking-tight leading-[1.02] mb-6">
+            Let&apos;s build{" "}
+            <span className="font-serif italic font-normal">something.</span>
           </h2>
-          <p className="text-gray-400 mb-10 max-w-md">
+          <p className="text-[#241002]/80 text-lg mb-12 max-w-md leading-relaxed">
             Have a project, a role, or an idea worth talking about? Drop a line.
           </p>
 
-          <div className="space-y-4">
-            <a href="mailto:jayjaywon01@gmail.com" className="flex items-center gap-4 text-gray-400 hover:text-white transition-colors group">
-              <span className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-colors">
+          <div className="border-t border-[#241002]/35 max-w-xl">
+            <a
+              href="mailto:jayjaywon01@gmail.com"
+              className="flex items-center justify-between gap-4 min-h-[60px] py-3 border-b border-[#241002]/35 font-medium hover:pl-2 transition-all"
+            >
+              <span className="flex items-center gap-3">
                 <Mail size={16} />
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#241002]/60">
+                  Email
+                </span>
               </span>
-              jayjaywon01@gmail.com
+              <span className="text-right break-all">jayjaywon01@gmail.com</span>
             </a>
-            <a href="tel:+2348163324132" className="flex items-center gap-4 text-gray-400 hover:text-white transition-colors group">
-              <span className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-white/40 transition-colors">
+            <a
+              href="tel:+2348163324132"
+              className="flex items-center justify-between gap-4 min-h-[60px] py-3 border-b border-[#241002]/35 font-medium hover:pl-2 transition-all"
+            >
+              <span className="flex items-center gap-3">
                 <Phone size={16} />
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#241002]/60">
+                  Phone
+                </span>
               </span>
-              +234 816 332 4132
+              <span className="text-right">+234 816 332 4132</span>
             </a>
           </div>
 
@@ -74,7 +95,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-white/40 transition-colors"
+                className="w-11 h-11 rounded-full border border-[#241002]/40 flex items-center justify-center hover:bg-[#241002] hover:text-burnt transition-colors"
               >
                 {s.icon}
               </a>
@@ -88,45 +109,51 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
           viewport={{ once: true }}
-          className="space-y-6"
+          className="space-y-7 lg:pt-24"
         >
           <div>
-            <label className="block text-xs uppercase tracking-widest text-gray-500 mb-3">Name</label>
+            <label htmlFor="contact-name" className={labelClass}>Name</label>
             <input
+              id="contact-name"
+              name="name"
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full bg-transparent border-b border-white/15 py-3 text-white focus:outline-none focus:border-white transition-colors"
+              className={inputClass}
               placeholder="Your name"
             />
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-widest text-gray-500 mb-3">Email</label>
+            <label htmlFor="contact-email" className={labelClass}>Email</label>
             <input
+              id="contact-email"
+              name="email"
               type="email"
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full bg-transparent border-b border-white/15 py-3 text-white focus:outline-none focus:border-white transition-colors"
+              className={inputClass}
               placeholder="you@example.com"
             />
           </div>
           <div>
-            <label className="block text-xs uppercase tracking-widest text-gray-500 mb-3">Message</label>
+            <label htmlFor="contact-message" className={labelClass}>Message</label>
             <textarea
+              id="contact-message"
+              name="message"
               required
               rows={5}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full bg-transparent border-b border-white/15 py-3 text-white focus:outline-none focus:border-white transition-colors resize-none"
+              className={`${inputClass} resize-none`}
               placeholder="Tell me about your project..."
             />
           </div>
           <button
             type="submit"
             disabled={sending}
-            className="flex items-center gap-3 px-8 py-4 bg-white text-black rounded-full text-xs tracking-[0.25em] uppercase hover:bg-gray-200 transition-colors disabled:opacity-50"
+            className="flex items-center gap-3 min-h-[52px] px-8 py-4 bg-[#241002] text-[#fff7ec] rounded-full text-xs tracking-[0.22em] uppercase font-medium hover:bg-ink transition-colors disabled:opacity-50"
           >
             <Send size={14} />
             {sending ? "Sending" : "Send Message"}
