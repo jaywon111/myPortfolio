@@ -1,5 +1,5 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const tech = [
   "React",
@@ -17,6 +17,8 @@ const tech = [
 ];
 
 export default function Capabilities() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="capabilities" className="py-32 bg-[#0a0a0a] overflow-hidden relative">
       <div className="max-w-6xl mx-auto px-8 md:px-24 mb-16">
@@ -30,8 +32,8 @@ export default function Capabilities() {
       <div className="relative">
         <motion.div
           className="flex gap-16 whitespace-nowrap"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+          animate={reduceMotion ? { x: "0%" } : { x: ["0%", "-50%"] }}
+          transition={{ duration: 20, ease: "linear", repeat: Infinity }}
         >
           {[...tech, ...tech].map((item, i) => (
             <span

@@ -6,8 +6,10 @@ import MagneticButton from "./MagneticButton";
 
 export default function Hero() {
   const [loading, setLoading] = useState(true);
+  const [year, setYear] = useState<number | null>(null);
 
   useEffect(() => {
+    setYear(new Date().getFullYear());
     const t = setTimeout(() => setLoading(false), 800);
     return () => clearTimeout(t);
   }, []);
@@ -35,7 +37,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-gray-400 mb-6">
-            Portfolio 2026
+            Portfolio {year ?? ""}
           </p>
           <h1 className="font-syne text-5xl md:text-8xl font-bold tracking-tight leading-[0.95] mb-6">
             Welcome to <br /> my portfolio.
