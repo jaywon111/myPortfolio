@@ -1,6 +1,7 @@
 export const projects = [
   {
     slug: "azure-horizon",
+    image: "/projects/azure-horizon.svg",
     accent: "#3e7cb1",
     accentInk: "#2c5f8a",
     title: "Azure Horizon",
@@ -20,6 +21,7 @@ export const projects = [
   },
   {
     slug: "dead-drop",
+    image: "/projects/dead-drop.svg",
     accent: "#2e8b74",
     accentInk: "#1f6b57",
     title: "Dead-Drop",
@@ -39,6 +41,7 @@ export const projects = [
   },
   {
     slug: "chit",
+    image: "/projects/chit.svg",
     accent: "#8b7fb8",
     accentInk: "#5f5296",
     title: "Chit",
@@ -58,6 +61,7 @@ export const projects = [
   },
   {
     slug: "hearthold",
+    image: "/projects/hearthold.svg",
     accent: "#c96f4a",
     accentInk: "#9c4f2c",
     title: "Hearthold",
@@ -77,6 +81,7 @@ export const projects = [
   },
   {
     slug: "lastkey",
+    image: "/projects/lastkey.svg",
     accent: "#c9a45c",
     accentInk: "#85651f",
     title: "LastKey",
@@ -96,6 +101,7 @@ export const projects = [
   },
   {
     slug: "pulse402",
+    image: "/projects/pulse402.svg",
     accent: "#5da85d",
     accentInk: "#357035",
     title: "Pulse402",

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Github } from "lucide-react";
 import TiltCard from "./TiltCard";
@@ -43,6 +44,15 @@ export default function ProjectCard({
           className="absolute top-0 left-0 right-0 h-[5px] pointer-events-none"
           style={{ backgroundColor: project.accent }}
         />
+        <div className="relative z-10 pointer-events-none -mx-8 -mt-8 md:-mx-10 md:-mt-10 mb-7 overflow-hidden aspect-[16/10] bg-ink/5">
+          <Image
+            src={project.image}
+            alt={`${project.title} homepage`}
+            fill
+            sizes="(max-width: 640px) 86vw, (max-width: 1024px) 68vw, 47vw"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </div>
         <div className="relative z-10 pointer-events-none flex items-start justify-between gap-4 mb-8">
           <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-faint leading-loose">
             <span style={{ color: project.accentInk }}>{project.year}</span>
